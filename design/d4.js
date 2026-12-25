@@ -29,7 +29,7 @@ export function floors() {
 }
 
 // Wall-hung cat house: a box with a round doorway.
-function catHouse(S, x, y, z, m = 'wood') {
+export function catHouse(S, x, y, z, m = 'wood') {
   S.bb(m, x - 0.19, y, z, x + 0.19, y + 0.34, z + 0.36);
   S.cyl([x, y + 0.16, z + 0.362], 0.1, 0.004, 'black', { rot: [Math.PI / 2, 0, 0], seg: 24 });
   S.bb('fabric3', x - 0.16, y + 0.02, z + 0.02, x + 0.16, y + 0.05, z + 0.34);
@@ -285,17 +285,17 @@ export function build() {
   A(S, 622, 413, FACE.S, () => K.aircon(S, { y: 2.08 }));
 
   // ---------------- bedroom 3: ready for a child later ----------------
-  A(S, 1180, 642, FACE.W, () => K.bed(S, { w: 0.92, l: 1.9, frame: 'oak', head: 'oak', hbH: 0.9, hbW: 0.96, plinth: 'oak', duvet: 'fabric2', pillow: 'linen', throw: 'pillow2' }));
+  A(S, 1130, 688, FACE.N, () => K.bed(S, { w: 0.92, l: 1.9, frame: 'oak', head: 'oak', hbH: 0.9, hbW: 0.96, plinth: 'oak', duvet: 'fabric2', pillow: 'linen', throw: 'pillow2' }));
   A(S, 918, 505, FACE.E, () => K.wardrobe(S, { w: 1.6, h: 2.4, d: 0.58, m: 'cab', front: 'cab', doors: 3, handle: 'brass' }));
   A(S, 1080, 413, FACE.S, () => {
     K.desk(S, { w: 1.2, d: 0.55, m: 'oak', leg: 'oak' });
     K.tableLamp(S, 0.4, 0.745, 0.15, { lampBase: 'clay', shade: 'shade' });
   });
   A(S, 1080, 480, FACE.N, () => K.chair(S, { m: 'oak', seat: 'fabric2' }));
-  A(S, 1060, 560, 0, () => { K.rug(S, 1.5, 1.5, 'fabric3', { round: true }); S.cyl([0.35, 0.15, -0.2], 0.22, 0.3, 'rattan', { seg: 40, soft: 0.04 }); S.cyl([-0.4, 0.13, 0.15], 0.25, 0.26, 'fabric2', { seg: 40, soft: 0.06 }); });
+  A(S, 1060, 560, 0, () => { S.at(-0.14, 0, 0.1, 0, () => K.rug(S, 1.5, 1.5, 'fabric3', { round: true })); S.cyl([1.1, 0.15, -1.37], 0.22, 0.3, 'rattan', { seg: 40, soft: 0.04 }); S.cyl([1.06, 0.13, -0.89], 0.25, 0.26, 'fabric2', { seg: 40, soft: 0.06 }); });
   A(S, 1080, 416, FACE.S, () => K.blind(S, 1.5, 2.25, 'sheer', { drop: 0.45 }));
   A(S, 1178, 470, FACE.W, () => K.aircon(S, { y: 2.08, w: 0.8 }));
-  A(S, 1180, 642, FACE.W, () => S.at(0, 1.45, 0, 0, () => K.frame(S, 0.7, 0.35, art(S, { k: 'shore' }), { frame: 'oak', mat: 0.03 })));
+  A(S, 1180, 600, FACE.W, () => S.at(0, 1.45, 0, 0, () => K.frame(S, 0.7, 0.35, art(S, { k: 'shore' }), { frame: 'oak', mat: 0.03 })));
   S.at(mx(1050), 0, mz(550), 0, () => K.pendant(S, { shape: 'globe', r: 0.2, drop: 0.55, shade: 'lamp', m: 'oak', i: 2.2 }));
 
   // ---------------- bathrooms: layout untouched, sandy finishes ----------------

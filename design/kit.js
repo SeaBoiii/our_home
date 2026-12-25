@@ -247,7 +247,10 @@ export function shelving(S, o = {}) {
     if (r < rows && o.fill !== false) for (let c = 0; c < cols; c++) {
       const a = -w / 2 + (w * c) / cols + 0.035, b = -w / 2 + (w * (c + 1)) / cols - 0.035, mid = (a + b) / 2, room = (h - t) / rows - t;
       const pick = R();
-      if (r === 0 && pick < 0.6) { S.asset(pick < 0.3 ? 'wicker_basket_01' : 'wicker_basket_02', [mid, y + t, d / 2], { h: Math.min(0.2, room - 0.04), spin: 0 }); continue; }
+      if (r === 0 && pick < 0.6) { // a basket that fits its shelf: the first is three times as wide as it is high
+        const low = pick < 0.3, h = Math.min(0.2, room - 0.04, (d - 0.02) * (low ? 0.396 : 0.95), (b - a) * (low ? 0.305 : 0.95));
+        S.asset(low ? 'wicker_basket_01' : 'wicker_basket_02', [mid, y + t, d / 2], { h, spin: 0 }); continue;
+      }
       if (hasLego && pick < 0.45) { lego(S, mid, y + t, d / 2, kinds[li++ % kinds.length], { ry: 0.3 + R() * 0.6, u: Math.min(0.019, (room - 0.06) / 11) }); continue; }
       if (pick < 0.3) { ornament(S, mid, y + t, d / 2, R, o.objects ?? ['ceramic'], room - 0.05); continue; }
       books(S, a, a + (b - a) * (0.55 + R() * 0.45), y + t, d - 0.03, R, pal);
@@ -304,7 +307,7 @@ export function ceilingFan(S, o = {}) {
     const a = (i / n) * Math.PI * 2 + 0.3;
     S.at(0, y, 0, a, () => S.box([R / 2 + 0.07, 0, 0], [R, 0.014, 0.125], bl, { soft: 0.002, rot: [0.16, 0, 0] }));
   }
-  if (o.light) { S.cyl([0, y - 0.055, 0], 0.07, 0.012, 'lamp', { seg: 32 }); S.light('point', [0, y - 0.14, 0], { c: '#ffe6c4', i: 3, d: 4, night: true }); }
+  if (o.light) { S.cyl([0, y - 0.055, 0], 0.07, 0.012, 'lamp', { seg: 32 }); S.light('point', [0, y - 0.14, 0], { c: '#ffe6c4', i: o.li ?? 3, d: 4, night: true }); }
 }
 
 export function aircon(S, o = {}) {

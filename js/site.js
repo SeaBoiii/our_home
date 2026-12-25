@@ -5,7 +5,7 @@ import { icon } from './icons.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const html = document.documentElement, main = $('#main'), bar = $('#bar'), viewer = $('#viewer'), stage3d = $('#walk');
+const html = document.documentElement, main = $('#main'), bar = $('#bar'), viewer = $('#viewer'), stage3d = $('#walk'), yard = $('#build');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const byId = Object.fromEntries(DESIGNS.map((d) => [d.id, d]));
@@ -69,13 +69,14 @@ function drawBar(current) {
   bar.innerHTML = `<a class="brand" href="#">Our Home</a>
     <nav class="nav" aria-label="Designs">${DESIGNS.map((d) => `<a href="#${d.id}" ${d.id === current ? 'aria-current="page"' : ''}>${d.name}</a>`).join('')}</nav>
     <div class="end">
+      <a class="btn plain own" href="#build">Build your own</a>
       <div class="time" role="group" aria-label="Time of day">
         <button data-t="day" aria-pressed="${!isNight()}" aria-label="Day" title="Day">${icon('sun')}</button>
         <button data-t="night" aria-pressed="${isNight()}" aria-label="Night" title="Night">${icon('moon')}</button>
       </div>
       <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Designs">${icon('menu')}</button>
     </div>
-    <nav class="menu" id="menu" aria-label="All designs" hidden>${DESIGNS.map((d) => `<a href="#${d.id}">${d.name}${icon('right')}</a>`).join('')}</nav>`;
+    <nav class="menu" id="menu" aria-label="All designs" hidden>${DESIGNS.map((d) => `<a href="#${d.id}">${d.name}${icon('right')}</a>`).join('')}<a href="#build">Build your own${icon('right')}</a></nav>`;
   const btn = $('.menu-btn', bar), menu = $('.menu', bar);
   const show = (v) => { menu.hidden = !v; btn.setAttribute('aria-expanded', v); btn.innerHTML = icon(v ? 'close' : 'menu'); };
   btn.onclick = () => show(menu.hidden);
@@ -93,18 +94,18 @@ $('#foot').innerHTML = `<p>Drawn from HDB’s published 4-room plan for Bayshore
   <p>Plants and material scans from <a href="https://polyhaven.com">Poly Haven</a> (CC0). <a href="https://github.com/SeaBoiii/our_home">How it was made</a></p>`;
 
 // ------------------------------------------------------------- home
-const now = { at: 4, room: 'living', pair: [3, 4] };
+const now = { at: 5, room: 'living', pair: [4, 5] };
 const roomName = (d, id) => d.rooms.find((r) => r.id === id).name;
 const MODEL_SIZES = '(min-width: 1080px) 60vw, 104vw';
 
 function home() {
   const D = DESIGNS[now.at];
   main.innerHTML = `<div class="page-home">
-  <section class="hero wrap" aria-label="The five designs">
+  <section class="hero wrap" aria-label="The six designs">
     <div class="hero-grid">
       <div>
-        <h1>Our first home, five ways</h1>
-        <p class="lede">A 4-room flat at Bayshore Oasis, designed five times. The LEGO Titanic sits at the heart of every one.</p>
+        <h1>Our first home, six ways</h1>
+        <p class="lede">A 4-room flat at Bayshore Oasis, designed six times. The LEGO Titanic sits at the heart of every one.</p>
         <div class="btns top">
           <a class="btn see" href="#${D.id}">See ${D.name}</a>
           <a class="btn plain go" href="#walk-${D.id}">${icon('walk')}Walk through</a>
@@ -123,14 +124,20 @@ function home() {
   </section>
 
   <section class="sec wrap">
-    <div class="sec-head"><h2>The designs</h2><p>Two keep every wall. Three move some to make bigger rooms.</p></div>
-    <div class="five">${DESIGNS.map((d, i) => `<a href="#${d.id}">
-      <div class="photo" style="${tone(d.key, 'living')}">${img(d.key, 'living', `${d.name}, ${d.rooms[0].name.toLowerCase()}`, i === 4 ? '(min-width: 720px) 92vw, 100vw' : '(min-width: 720px) 54vw, 100vw')}</div>
+    <div class="sec-head"><h2>The designs</h2><p>Three keep every wall. Three move some to make bigger rooms.</p></div>
+    <div class="grid">${DESIGNS.map((d, i) => `<a href="#${d.id}">
+      <div class="photo" style="${tone(d.key, 'living')}">${img(d.key, 'living', `${d.name}, ${d.rooms[0].name.toLowerCase()}`, '(min-width: 720px) 54vw, 100vw')}</div>
       <div class="cap"><div><h3>${d.name}</h3><p>${d.line}</p></div><span class="go">${icon('right')}</span></div></a>`).join('')}</div>
   </section>
 
+  <section class="sec wrap make">
+    <div><h2>Now make it yours</h2><p>Open any design in the builder and move, swap, recolour or take out anything in it. Take down a wall, if HDB allows it, or draw a new one. Then see your rooms at sunrise, at golden hour and on movie night.</p>
+      <div class="btns"><a class="btn" href="#build">${icon('brush')}Open the builder</a></div></div>
+    <a class="make-pics" href="#build" aria-label="Open the builder">${['morning', 'golden', 'evening', 'movie'].map((s) => `<img src="img/p/s-${s}.webp?v=${V}" width="640" height="400" loading="lazy" alt="">`).join('')}</a>
+  </section>
+
   <section class="sec wrap">
-    <div class="sec-head"><h2>Same room, five ways</h2><p>Photographed from the same corner each time, or as near as the walls allow.</p></div>
+    <div class="sec-head"><h2>Same room, six ways</h2><p>Photographed from the same corner each time, or as near as the walls allow.</p></div>
     <div class="chips same-rooms" role="group" aria-label="Room">${SAME_ROOMS.map(([id, n]) => `<button class="chip" data-room="${id}" aria-pressed="${id === now.room}">${n}</button>`).join('')}</div>
     <div class="same">
       <div class="stage"></div>
@@ -189,14 +196,14 @@ function home() {
   $('.pick').onclick = (e) => { const b = e.target.closest('button'); if (b) choose(+b.dataset.i); };
   $('.same .names').onclick = (e) => { const b = e.target.closest('button'); if (b) choose(+b.dataset.i); };
   $('.same-rooms').onclick = (e) => { const b = e.target.closest('button'); if (b) { now.room = b.dataset.room; centre($('.same-rooms'), b); drawSame(); } };
-  // the other four models arrive once the page is quiet
+  // the other models arrive once the page is quiet
   setTimeout(() => { if (page === '') for (const d of DESIGNS) { const n = new Image(); n.sizes = MODEL_SIZES; n.srcset = srcset(d.key, 'model', isNight()); } }, 2500);
   const model = $('.model');
   let sx = 0, sy = 0;
   model.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   model.addEventListener('touchend', (e) => {
     const t = e.changedTouches[0], dx = t.clientX - sx;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(t.clientY - sy) * 1.6) choose((now.at + (dx < 0 ? 1 : 4)) % 5);
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(t.clientY - sy) * 1.6) choose((now.at + (dx < 0 ? 1 : DESIGNS.length - 1)) % DESIGNS.length);
   }, { passive: true });
   requestAnimationFrame(() => {
     for (const s of ['.pick', '.same .names']) {
@@ -232,7 +239,7 @@ function planOverlay(d) {
 
 let watch = null;
 function design(d) {
-  const i = DESIGNS.indexOf(d), nx = DESIGNS[(i + 1) % 5], first = d.rooms[0];
+  const i = DESIGNS.indexOf(d), nx = DESIGNS[(i + 1) % DESIGNS.length], first = d.rooms[0];
   const order = [...d.rooms.slice(1), first]; // the first room is already the big photo
   now.at = i;
   const legend = [`<span>${icon('ship')}The Titanic</span>`];
@@ -242,7 +249,7 @@ function design(d) {
   <div class="wrap d-head">
     <h1>${d.name}</h1>
     <div><p class="lede">${d.lede}</p>
-      <div class="btns"><a class="btn" href="#walk-${d.id}">${icon('walk')}Walk through</a></div></div>
+      <div class="btns"><a class="btn" href="#walk-${d.id}">${icon('walk')}Walk through</a><a class="btn plain" href="#build-${d.id}">${icon('brush')}Make it yours</a></div></div>
   </div>
   <div class="d-hero"><button class="photo" data-r="${first.id}" style="${tone(d.key, first.id)}" aria-label="Open the photo of ${esc(first.name)}">${img(d.key, first.id, `${d.name}, ${first.name}`, '100vw', { eager: true })}</button></div>
   <div class="wrap">
@@ -321,11 +328,13 @@ function openViewer(d, id) {
 
 // ------------------------------------------------------------- routes
 const spots = new Map();
-let page = null, walk = null, opening = 0;
+let page = null, walk = null, builder = null, opening = 0;
 history.scrollRestoration = 'manual';
 
 function parse() {
   const h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'build' || h.startsWith('build=')) return { build: true, code: h.slice(6) || null };
+  if (h.startsWith('build-') && byId[h.slice(6)]) return { build: true, from: h.slice(6) };
   if (h.startsWith('walk-')) {
     const d = DESIGNS.find((x) => h.slice(5).startsWith(x.id));
     if (d) return { walk: d, room: h.slice(6 + d.id.length) || null };
@@ -344,8 +353,27 @@ async function route(e) {
   if (location.hash === '#main') return;
   const r = parse();
   if (viewer.open) viewer.close();
+  if (r.build) {
+    const n = ++opening;
+    walk?.close(); stage3d.hidden = true;
+    if (page === null) show(null);
+    yard.hidden = false;
+    html.classList.add('walking');
+    document.title = 'Build your own · Our Home';
+    if (!builder) {
+      yard.innerHTML = '<p class="wait">Opening the empty flat</p>';
+      try { builder = await import('./build.js'); } catch (err) {
+        console.error(err);
+        yard.innerHTML = '<div class="wait"><p>The builder did not load. Check your connection and try again.</p><a class="btn" href="#">Back to the designs</a></div>';
+        return;
+      }
+    }
+    if (n === opening) builder.open(r.code, r.from);
+    return;
+  }
   if (r.walk) {
     const n = ++opening;
+    builder?.close(); yard.hidden = true;
     if (page === null) show(r.walk); // someone opened a walkthrough link directly
     stage3d.hidden = false;
     html.classList.add('walking');
@@ -361,11 +389,11 @@ async function route(e) {
     return;
   }
   opening++;
-  walk?.close();
-  stage3d.hidden = true;
+  walk?.close(); builder?.close();
+  stage3d.hidden = yard.hidden = true;
   html.classList.remove('walking');
   const key = r.design?.id ?? '';
-  if (page === key) return;
+  if (page === key) { document.title = r.design ? `${r.design.name} · Our Home` : 'Our Home'; return; }
   show(r.design);
   scrollTo(0, e?.type === 'popstate' ? spots.get(key) ?? 0 : 0);
   if (e) main.focus({ preventScroll: true });
@@ -379,7 +407,7 @@ document.addEventListener('click', (e) => {
   const to = a.getAttribute('href');
   if (to === (location.hash || '#')) { scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); return; }
   history.pushState(null, '', to === '#' ? location.pathname + location.search : to);
-  fade(() => route(e), !parse().walk && stage3d.hidden);
+  fade(() => route(e), !parse().walk && !parse().build && stage3d.hidden && yard.hidden);
 });
 addEventListener('popstate', route);
 addEventListener('hashchange', () => { if (!('onpopstate' in window)) route(); });

@@ -7,11 +7,13 @@ import { createHash } from 'node:crypto';
 import { extname } from 'node:path';
 import { chromium } from 'playwright-core';
 import { DESIGNS } from '../design/designs.js';
+import { FINISHES, FIXED } from '../design/catalogue.js';
 
 const root = new URL('../', import.meta.url);
 const SCANNED = new Set(['grain', 'wood', 'herring', 'fabric', 'boucle', 'limewash', 'marble', 'travertine', 'tile', 'rattan']);
 const jobs = new Map();
-for (const d of DESIGNS) for (const def of Object.values(d.build().mats)) {
+const extra = [...Object.values(FINISHES).flat().map((f) => f[2]), ...Object.values(FIXED)]; // the builder's finishes
+for (const def of [...DESIGNS.flatMap((d) => Object.values(d.build().mats)), ...extra]) {
   if (!def.tex) continue;
   const tex = typeof def.tex === 'string' ? { k: def.tex } : def.tex;
   if (SCANNED.has(tex.k)) continue;

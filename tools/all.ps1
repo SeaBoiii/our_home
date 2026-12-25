@@ -3,7 +3,7 @@
 #   quick look: -Size 512 -Quality 0.02 -Samples 4 -Scale 0.3
 param(
   [string]$Blender = 'blender',
-  [string[]]$Designs = @('d1', 'd2', 'd3', 'd4', 'd5'),
+  [string[]]$Designs = @('d1', 'd2', 'd3', 'd4', 'd5', 'd6'),
   [string[]]$Skip = @(),
   [int]$Size = 2048,
   [int]$Samples = 256,

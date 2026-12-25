@@ -21,7 +21,7 @@ const A = (S, px, py, ry, fn, y = 0) => S.atPx(px, py, ry, fn, y);
 const QIBLA = FACE.E - 0.4; // ~293 degrees, assuming the plan's top is north
 
 // Rice-paper lantern with a few ribs, hung from the ceiling by its flex.
-function lantern(S, x, z, r, drop, i = 3) {
+export function lantern(S, x, z, r, drop, i = 3) {
   const y = 2.65 - drop - r * 0.82;
   S.at(x, 0, z, 0, () => {
     S.cyl([0, 2.65 - drop / 2, 0], 0.004, drop, 'black', { seg: 4 });
@@ -207,19 +207,19 @@ export function build() {
   S.light('spot', [mx(1080), 2.6, mz(800)], { t: [mx(1090), 1.1, mz(722)], a: 0.4, pen: 0.75, i: 7, d: 6, c: '#fff0d8' });
 
   // ---------------- 04 dining: four seats, extends to six ----------------
-  A(S, 1110, 873, 0, () => {
+  A(S, 1155, 868, 0, () => {
     S.ext([0, 0.72, 0], roundRect(0.85, 1.4, 0.16), 0.04, 'oakH');
     for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) S.cyl([sx * 0.3, 0.36, sz * 0.55], 0.025, 0.72, 'oak', { rb: 0.018, seg: 10 });
     S.addCollider({ k: 'box', p: S.wp([0, 0.4, 0]), s: [0.85, 0.8, 1.4], q: [0, 0, 0, 1] }, true);
     K.vase(S, 0, 0.764, 0, { n: 4, h: 0.24, branches: true });
     S.cyl([0, 0.762, 0], 0.18, 0.004, 'rattan', { seg: 28 });
   });
-  for (const py of [845, 902]) {
-    A(S, 1060, py, FACE.E, () => K.chair(S, { m: 'oak', seat: 'fabric3', style: 'cane', cane: 'fabric3' }));
-    A(S, 1160, py, FACE.W, () => K.chair(S, { m: 'oak', seat: 'fabric3', style: 'cane', cane: 'fabric3' }));
+  for (const py of [840, 897]) {
+    A(S, 1105, py, FACE.E, () => K.chair(S, { m: 'oak', seat: 'fabric3', style: 'cane', cane: 'fabric3' }));
+    A(S, 1205, py, FACE.W, () => K.chair(S, { m: 'oak', seat: 'fabric3', style: 'cane', cane: 'fabric3' }));
   }
-  lantern(S, mx(1100), mz(860), 0.32, 0.6, 3.2);
-  lantern(S, mx(1135), mz(905), 0.2, 0.85, 1.6);
+  lantern(S, mx(1145), mz(855), 0.32, 0.6, 3.2);
+  lantern(S, mx(1180), mz(900), 0.2, 0.85, 1.6);
   A(S, 978, 905, 0, () => K.plant(S, { kind: 'fig', h: 1.8, pot: 'stone', seed: 6 }));
   A(S, 945, 850, FACE.E, () => S.at(0, 1.5, 0, 0, () => K.frame(S, 0.45, 0.6, art(S, { k: 'abstract', seed: 11, cols: ['#e2d3bc', '#9aaa8c', '#8fa9a8', '#c8a27a', '#efe6d6'], bg: '#f3ede3' }), { frame: 'oak', mat: 0.04 })));
 
@@ -256,7 +256,7 @@ export function build() {
   });
   A(S, 1126, 1180, FACE.N, () => {
     K.baseRun(S, 1.28, { body: 'oak', front: 'oak', top: 'stone', handle: 'brass', splash: 'stoneTile' });
-    K.sink(S, 0.95, { tap: 'brass' });
+    K.sink(S, 0.86, { tap: 'brass' });
     // open countertop appliance zone, with room to breathe while they run
     S.cyl([0.14, 0.99, 0.32], 0.12, 0.18, 'white', { seg: 24 }); // rice cooker
     S.bb('black', 0.32, 0.9, 0.18, 0.56, 1.22, 0.45, { bev: 0.04 }); // air fryer
@@ -390,7 +390,7 @@ export function build() {
 
   A(S, 1500, 965, FACE.W, () => K.shelving(S, { w: 1.9, h: 2.2, d: 0.4, m: 'oak', rows: 4, fill: false }));
 
-  labels(S, [['Main bedroom', 500, 600], ['Tech room', 780, 560], ["Nurul's room", 1050, 560], ['Living', 1340, 640], ['Dining', 1110, 873],
+  labels(S, [['Main bedroom', 500, 600], ['Tech room', 780, 560], ["Nurul's room", 1050, 560], ['Living', 1340, 640], ['Dining', 1155, 868],
     ['Titanic', 1100, 725], ['Kitchen', 1095, 1080], ['Yard', 945, 1080], ['Bath', 620, 890], ['Bath', 815, 890], ['Shelter', 1445, 960], ['Foyer', 1285, 1010]]);
 
   S.view('01 Foyer', [mx(1248), 1.6, mz(1046)], [mx(1360), 1.15, mz(950)], 'Oak wall, bench, the shelter folded in');

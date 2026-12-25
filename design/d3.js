@@ -146,7 +146,7 @@ export function build() {
     S.at(-0.85, 0.925, -0.05, 0, () => iceberg(S, { s: 0.55 }));
     S.at(-0.85, 0.925, 0.24, 0, () => S.box([0, 0.02, 0], [0.2, 0.04, 0.004], 't_plate', { rot: [-0.5, 0, 0] }));
   });
-  for (const px of [1040, 1130]) A(S, px, 772, 0, () => K.stool(S, { h: 0.72, m: 'brass', seat: 'fabric2' }));
+  // no stools here: this side is the way to the bedrooms
   S.light('spot', [mx(1100), 2.6, mz(800)], { t: [mx(1100), 1.1, mz(722)], a: 0.4, pen: 0.7, i: 8, d: 6, c: '#fff0d8' });
 
   // ---------------- the stargazing deck (old bedroom 3) ----------------
@@ -163,7 +163,7 @@ export function build() {
     });
     A(S, 990, 520, 0, () => { S.cyl([0, 0.17, 0], 0.4, 0.34, 'fabric2', { seg: 48, soft: 0.07 }); });
     A(S, 1080, 600, 0, () => { S.cyl([0, 0.15, 0], 0.34, 0.3, 'fabric', { seg: 48, soft: 0.07 }); });
-    A(S, 960, 630, 0, () => S.box([0, 0.17, 0], [0.86, 0.36, 0.86], 'pillow2', { soft: 0.14, seam: true }));
+    A(S, 970, 628, 0, () => S.box([0, 0.17, 0], [0.86, 0.36, 0.86], 'pillow2', { soft: 0.14, seam: true }));
     A(S, 1150, 455, 0, () => K.catTree(S, { cat: 'cat1', h: 1.75, m: 'wood' }));
     A(S, 1030, 640, 0, () => K.rug(S, 1.4, 0.9, 'fabric3'));
     // hanging egg chair
@@ -182,17 +182,17 @@ export function build() {
   });
   for (let i = 0; i < 5; i++) A(S, 1505, 560 + i * 60, FACE.W, () => K.catShelf(S, 0.4, 2.15 + (i % 2) * 0.17, 'wood', 'fabric2'));
   K.cat(S, mx(1480), 2.2, mz(620), 'cat3', -1.6);
-  // U-shaped modular sofa facing the screen
-  A(S, 1250, 680, FACE.E, () => {
-    K.sofa(S, { w: 3.0, d: 1.0, m: 'fabric', cush: 'fabric', leg: 'brass', plinth: 'midnight', round: true, pillows: ['pillow', 'fabric2', 'pillow2', 'pillow'] });
-    for (const sx of [-1, 1]) S.at(sx * 1.5, 0, 1.55, sx > 0 ? -Math.PI / 2 : Math.PI / 2, () => K.sofa(S, { w: 1.1, d: 0.95, m: 'fabric', cush: 'fabric', plinth: 'midnight', noArms: true, n: 1, round: true, pillows: [] }));
+  // L-shaped modular sofa facing the screen, open towards the hall
+  A(S, 1250, 659, FACE.E, () => {
+    K.sofa(S, { w: 2.76, d: 1.0, m: 'fabric', cush: 'fabric', leg: 'brass', plinth: 'midnight', round: true, pillows: ['pillow', 'fabric2', 'pillow2', 'pillow'] });
+    S.at(1.38, 0, 1.55, -Math.PI / 2, () => K.sofa(S, { w: 1.1, d: 0.95, m: 'fabric', cush: 'fabric', plinth: 'midnight', noArms: true, n: 1, round: true, pillows: [] }));
   });
-  A(S, 1380, 680, 0, () => {
-    K.rug(S, 2.4, 2.6, 'fabric2', { round: true });
-    S.cyl([0, 0.2, 0], 0.5, 0.38, 'pillow2', { seg: 56, soft: 0.05 });
-    S.cyl([0, 0.395, 0], 0.3, 0.018, 'wood', { seg: 48 });
-    S.bb('black', -0.08, 0.4, -0.05, 0.08, 0.45, 0.05, { bev: 0.02 });
-    S.bb('neonPink', 0.12, 0.4, -0.05, 0.28, 0.45, 0.05, { bev: 0.02 });
+  A(S, 1403, 692, 0, () => {
+    S.at(-0.3, 0, -0.16, 0, () => K.rug(S, 2.4, 2.6, 'fabric2', { round: true }));
+    S.cyl([0, 0.2, 0], 0.4, 0.38, 'pillow2', { seg: 56, soft: 0.05 });
+    S.cyl([0, 0.395, 0], 0.27, 0.018, 'wood', { seg: 48 });
+    S.bb('black', -0.19, 0.4, -0.05, -0.03, 0.45, 0.05, { bev: 0.02 });
+    S.bb('neonPink', 0.03, 0.4, -0.05, 0.19, 0.45, 0.05, { bev: 0.02 });
   });
   S.at(mx(1380), 0, mz(600), 0, () => { S.bb('black', -0.15, 2.48, -0.15, 0.15, 2.6, 0.15); S.cyl([0, 2.625, 0], 0.04, 0.05, 'black', { seg: 20 }); });
   A(S, 1432, 835, FACE.N, () => S.at(0, 1.6, 0.02, 0, () => S.box([0, 0, 0], [1.4, 0.35, 0.01], 'neonSign')));
@@ -204,8 +204,8 @@ export function build() {
   S.light('point', [mx(1350), 2.3, mz(700)], { c: '#ffc98a', i: 3, d: 6, night: true });
 
   // ---------------- dining: yakiniku, like the first meeting ----------------
-  A(S, 1095, 893, 0, () => {
-    K.diningTable(S, { round: true, r: 0.62, top: 'stone', leg: 'brass' });
+  A(S, 1142, 868, 0, () => { // chairs in a horseshoe: the corridor, the fridge and the kitchen stay clear
+    K.diningTable(S, { round: true, r: 0.5, top: 'stone', leg: 'brass' });
     S.cyl([0, 0.762, 0], 0.2, 0.01, 'grill', { seg: 32 });
     for (let i = -3; i <= 3; i++) S.bb('chrome', i * 0.05 - 0.004, 0.768, -0.18, i * 0.05 + 0.004, 0.772, 0.18);
     S.cyl([0, 1.75, 0], 0.32, 0.4, 'copper', { rb: 0.12, seg: 32 });
@@ -213,8 +213,8 @@ export function build() {
     S.cyl([0, 1.55, 0], 0.3, 0.01, 'lamp', { seg: 28 });
     S.light('point', [0, 1.45, 0], { c: '#ffcf96', i: 3.5, d: 4, night: true });
     for (let i = 0; i < 4; i++) {
-      const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
-      S.at(Math.cos(a) * 0.82, 0, Math.sin(a) * 0.82, -a - Math.PI / 2, () => K.chair(S, { m: 'midnight', seat: 'fabric2', style: 'wishbone' }));
+      const a = ([-18, 54, 126, 198][i] * Math.PI) / 180;
+      S.at(Math.cos(a) * 0.64, 0, Math.sin(a) * 0.64, -a - Math.PI / 2, () => K.chair(S, { m: 'midnight', seat: 'fabric2', style: 'wishbone' }));
     }
   });
   A(S, 945, 840, FACE.E, () => K.fridge(S, { w: 0.76, m: 'blushLac', handle: 'brass' }));
@@ -316,7 +316,7 @@ export function build() {
   A(S, 1500, 965, FACE.W, () => K.shelving(S, { w: 1.9, h: 2.2, d: 0.4, m: 'white', rows: 4, fill: false }));
 
   labels(S, [['Vega & Altair suite', 500, 600], ['Player Two', 780, 560], ['Stargazing deck', 1050, 540], ['The Crossing', 1080, 722], ['Living', 1380, 640],
-    ['Yakiniku table', 1095, 885], ['Kitchen', 1095, 1080], ['Yard', 945, 1080], ['Bath', 620, 890], ['Bath', 815, 890], ['Shelter', 1445, 960], ['Departures', 1285, 1010]]);
+    ['Yakiniku table', 1142, 868], ['Kitchen', 1095, 1080], ['Yard', 945, 1080], ['Bath', 620, 890], ['Bath', 815, 890], ['Shelter', 1445, 960], ['Departures', 1285, 1010]]);
 
   S.view('Front door', [mx(1325), 1.6, mz(1052)], [mx(1110), 1.4, mz(722)], 'Departures board, flight path overhead');
   S.view('The Crossing', [mx(1215), 1.6, mz(795)], [mx(1090), 1.05, mz(722)], 'Titanic island; the iceberg misses');

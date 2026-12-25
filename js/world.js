@@ -6,7 +6,13 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace(
   'vec3 CustomToneMapping( vec3 color ) { return color; }',
   `uniform float uEve; // white balance: 5900 K by day, 4900 K in the evening, like the photographs
+  #ifdef LIVE_WB
+    uniform vec3 uWhite; // the builder follows the light in the room instead
+  #endif
   vec3 CustomToneMapping( vec3 color ) {
+    #ifdef LIVE_WB
+      color *= uWhite;
+    #endif
     vec3 c = AgXToneMapping( color * mix( vec3( 0.945, 1.005, 1.114 ), vec3( 0.825, 1.011, 1.406 ), uEve ) );
     c = pow( max( c, 0.0 ), vec3( 1.16 ) ) * 1.05;
     float g = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );
@@ -24,12 +30,12 @@ const texCache = new Map();
 const loader = new THREE.TextureLoader();
 export function texture(name, { data = false, repeat = true, aniso = 6 } = {}) {
   const k = name + data;
-  if (!texCache.has(k)) texCache.set(k, new Promise((ok) => loader.load(`textures/${name}.webp`, (t) => {
+  if (!texCache.has(k)) texCache.set(k, new Promise((ok) => { const ask = (i) => loader.load(`textures/${name}.webp`, (t) => {
     t.colorSpace = data ? THREE.NoColorSpace : THREE.SRGBColorSpace;
     if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.anisotropy = aniso;
     ok(t);
-  }, undefined, () => ok(null))));
+  }, undefined, () => (i < 2 ? setTimeout(ask, 700 * (i + 1), i + 1) : ok(null))); ask(0); })); // asked again twice if it does not arrive
   return texCache.get(k);
 }
 

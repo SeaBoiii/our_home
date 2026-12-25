@@ -38,7 +38,7 @@ export function baseWalls() {
     win('wB1v', 600, 965, 668, 975, { sill: 1.55, head: 2.15 }),
     W('bS2', 668, 965, 745, 975),
     win('wB2v', 745, 965, 795, 975, { sill: 1.55, head: 2.15 }),
-    W('bS3', 795, 965, 882, 975),
+    W('bS3', 795, 965, 895, 975),
     W('colK', 895, 800, 945, 975),
     // kitchen and service yard
     W('kN', 945, 945, 1010, 975),
@@ -176,6 +176,9 @@ function doorLeaf(S, w, mats) {
     S.bb(fr, x0 - 0.01, 0, z1 - 0.04, x1 + 0.01, 2.1, z1);
     S.bb(fr, x0 - 0.01, 2.06, z0 + 0.04, x1 + 0.01, 2.1, z1 - 0.04);
   }
+  // the front door is a leaf and a half: the brochure draws a narrow side leaf that stays shut
+  const side = L.main && horiz ? span - 0.08 - width : 0;
+  if (side > 0.05) { const a = L.hinge === 'L' ? x1 - 0.04 - side : x0 + 0.04; S.bb(mat, a + 0.002, 0.01, (z0 + z1) / 2 - th / 2, a + side - 0.002, 2.05, (z0 + z1) / 2 + th / 2); }
   // hinge corner in world space; closed leaf runs along the wall from the hinge
   const o = ((L.open || 0) * Math.PI) / 180;
   const hx = horiz ? (L.hinge === 'L' ? x0 + 0.04 : x1 - 0.04) : (x0 + x1) / 2;

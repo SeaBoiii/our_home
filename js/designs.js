@@ -1,4 +1,4 @@
-// Everything the site says about the five designs, and where to stand in them.
+// Everything the site says about the six designs, and where to stand in them.
 // Shared by the pages, the walkthrough and the Blender photographs.
 //
 // Rooms: from/to are plan pixels (camera and target), lens in mm, sh is lens
@@ -62,9 +62,9 @@ export const DESIGNS = [
     palette: [['Star terrazzo', 'starFloor'], ['Teak', 'teak'], ['Teal lacquer', 'tealLac'], ['Blush lacquer', 'blushLac'], ['Blush zellige', 'blushZel'], ['Songket', 'sejadah']],
     rooms: [
       room('living', 'Living room', 'Kallang at golden hour behind the screen, and a cat highway above it.', [1370, 680]),
-      room('titanic', 'The Crossing', 'The Titanic sails its own island over a glowing sea. The iceberg misses.', [1080, 722], { from: [1192, 872], to: [1072, 715], lens: 25, h: 1.45, sh: -0.02, stand: [1190, 850] }),
+      room('titanic', 'The Crossing', 'The Titanic sails its own island over a glowing sea. The iceberg misses.', [1080, 722], { from: [1222, 850], to: [1072, 715], lens: 25, h: 1.45, sh: -0.02, stand: [1215, 778] }),
       room('bed3', 'Stargazing deck', 'Telescope, floor cushions and an egg chair where bedroom 3 was.', [1050, 540], { h: 1.55, to: [1105, 470] }),
-      room('dining', 'Yakiniku table', 'A grill set into the table, with a copper hood over it.', [1095, 885], { key: 0.2, from: [1312, 874], to: [1062, 834], lens: 24 }),
+      room('dining', 'Yakiniku table', 'A grill set into the table, with a copper hood over it.', [1142, 868], { key: 0.2, from: [1338, 874], to: [1092, 834], lens: 24 }),
       room('bed2', 'Player Two', 'His and hers rigs, a racing seat, and a floor made of lava.', [780, 550]),
       room('master', 'Main bedroom', 'A round bed under the Summer Triangle.', [510, 560]),
     ],
@@ -101,9 +101,9 @@ export const DESIGNS = [
     palette: [['Natural oak', 'oak'], ['Honed stone', 'stoneFloor'], ['Bouclé', 'fabric'], ['Sage linen', 'fabric2'], ['Sage zellige', 'sageTile'], ['Cane', 'rattan']],
     rooms: [
       room('living', 'Living room', 'A low sofa, an oval oak table and the sea.', [1340, 660]),
-      room('titanic', 'The Titanic', 'A sealed 166 cm case with drawers for the manuals and spare bricks.', [1100, 722], { from: [1118, 915], to: [1090, 705], lens: 29, h: 1.35, sh: 0, clip: 1.15, stand: [1120, 795] }),
-      room('dining', 'Dining', 'Four seats that extend to six, under two paper lanterns.', [1110, 873], { from: [1300, 884], to: [1062, 806], lens: 22 }),
-      room('foyer', 'Foyer', 'A bench, shoe drawers and the shelter door, all in one oak wall.', [1300, 1000], { from: [1165, 790], to: [1340, 985], lens: 22 }),
+      room('titanic', 'The Titanic', 'A sealed 166 cm case with drawers for the manuals and spare bricks.', [1100, 722], { from: [1118, 915], to: [1090, 705], lens: 29, h: 1.35, sh: 0, clip: 1.15, stand: [1075, 792] }),
+      room('dining', 'Dining', 'Four seats that extend to six, under two paper lanterns.', [1155, 868], { from: [1300, 884], to: [1080, 806], lens: 22 }),
+      room('foyer', 'Foyer', 'A bench, shoe drawers and the shelter door, all in one oak wall.', [1300, 1000], { from: [1225, 800], to: [1330, 1000], lens: 20 }),
       room('kitchen', 'Kitchen', 'Everything that makes heat or noise stays behind the glass.', [1095, 1070], { from: [1034, 930], to: [1115, 1180], lens: 19 }),
       room('master', 'Main bedroom', 'Oak slats, a glow behind the headboard, and no screens.', [510, 560]),
       room('bed2', 'Tech sanctuary', 'Twin screens lit from the side, and a daybed for guests.', [780, 550], { from: [704, 676], to: [885, 455], lens: 18 }),
@@ -113,16 +113,37 @@ export const DESIGNS = [
     changes: ['No walls come down. The Oasis plan already leaves the kitchen open to the dining area, so the glass sliders fill that gap.', 'The shelter door keeps its own leaf, swing, vents and HDB notice. Only its finish matches the oak, if HDB approves.'],
     checks: ['Measure the main bedroom before buying a king bed.', 'Wi-Fi points go on the ceilings, never inside the shelter.', 'Bedroom 3 uses loose furniture, so it can become a nursery.'],
   },
+  {
+    id: 'harbour-riad', key: 'd6', name: 'Harbour Riad',
+    line: 'Walnut, clay plaster and star lanterns. A Moroccan house by the sea.',
+    lede: 'A courtyard house folded into a flat: walnut panelling, plaster arches and zellige, round a mid-century living room. The Titanic berths in a horseshoe arch, and three pierced lanterns hang over the table where Vega, Altair and Deneb would be.',
+    facts: [['Walls', 'As built, arches added'], ['Bedrooms', '3'], ['Titanic', 'In a horseshoe arch'], ['Best for', 'Long dinners']],
+    palette: [['Walnut', 'walnut'], ['Clay plaster', 'clayLime'], ['Star zellige', 'starTile'], ['Teal zellige', 'tealZellige'], ['Persian rug', 'persianRug'], ['Kilim', 'kilimCloth']],
+    rooms: [
+      room('living', 'Living room', 'Caramel velvet, olive plaster, and a window seat with arches the cats can walk through.', [1340, 660], { key: 0.17, night_key: 0.066 }),
+      room('titanic', 'The Titanic', 'Berthed in a horseshoe arch lined with teal zellige, over lattice doors.', [1097, 722], { from: [1092, 925], to: [1097, 705], lens: 25, h: 1.4, sh: 0.05, clip: 1.2, key: 0.15, night_key: 0.06, stand: [1080, 792] }),
+      room('dining', 'Dining', 'Three star lanterns, placed like the Summer Triangle. The arch beyond leads to the bedrooms.', [1168, 870], { from: [1300, 884], to: [1085, 806], lens: 22, key: 0.15, night_key: 0.058 }),
+      room('foyer', 'Foyer', 'Walnut on both sides, an arched bench, and a star of zellige to step onto.', [1300, 1000], { from: [1266, 716], to: [1284, 1060], lens: 27, clip: 0.9, key: 0.16, night_key: 0.055 }),
+      room('kitchen', 'Kitchen', 'Walnut fronts, star tiles and a pair of tagines, through the big arch.', [1095, 1070], { from: [1046, 930], to: [1112, 1180], lens: 19, clip: 0.45, key: 0.17, night_key: 0.06 }),
+      room('master', 'Main bedroom', 'A walnut headboard with two bands of mosaic, and glass-petal lights.', [510, 560], { key: 0.18, night_key: 0.068 }),
+      room('bed2', 'The majlis', 'Low seats, mint tea and beds for guests. The scalloped niche marks the qibla.', [780, 550], { key: 0.14, night_key: 0.055 }),
+      room('bed3', 'Player Two den', 'Two desks and three lit arches of LEGO, in sea-dark plaster.', [1050, 550], { key: 0.13, night_key: 0.055 }),
+      room('bath', 'Master bath', 'Terracotta, brass and a deep teal shower.', [625, 890], { from: [714, 950], to: [530, 893], lens: 16, h: 1.4, key: 0.15, night_key: 0.055 }),
+    ],
+    removed: [], added: [],
+    changes: ['No walls come down. The three arches are plaster on timber frames, inside openings that are already there.', 'The shelter door keeps its own leaf, swing, vents and HDB notice.'],
+    checks: ['The big arch narrows the kitchen opening to 1.3 m, so measure the fridge before you build it.', 'The prayer niche assumes the top of the plan is north. Check the qibla on site.', 'Carpentry to price: arches, walnut panels, Titanic niche, window seat, majlis seating.'],
+  },
 ];
 
 // The comparison, one question per row, answers in design order.
 export const COMPARE = [
-  ['Walls', ['None moved', 'Two removed, one opened', 'Bedroom 3 removed', 'One removed', 'None moved']],
-  ['HDB approval', ['No wall works', 'Permit. The bath may be refused', 'Permit', 'Permit, no wet areas', 'No wall works']],
-  ['Bedrooms', ['3', '1 and a den', '1 and a game room', '2', '3']],
-  ['The Titanic', ['Dining wall', 'Inside a wall', 'Its own island', 'At the front door', 'Between living and dining']],
-  ['Work and play', ['Two desks in bedroom 3', 'The Bridge', 'Player Two room', 'Desk for two in the master', 'Tech room in bedroom 2']],
-  ['Prayer', ['Quiet room', 'Dressing lounge', 'Niche in the master', 'Space for two in the master', 'Nurul’s room']],
-  ['Eating', ['Table for six', 'Table for six', 'Yakiniku table for four', 'Island for three', 'Table for four to six']],
-  ['The cats', ['Tree by the window', 'Shelves in The Bridge', 'Highway over the screen', 'Playground over the TV', 'A corner in the yard']],
+  ['Walls', ['None moved', 'Two removed, one opened', 'Bedroom 3 removed', 'One removed', 'None moved', 'None moved, arches added']],
+  ['HDB approval', ['No wall works', 'Permit. The bath may be refused', 'Permit', 'Permit, no wet areas', 'No wall works', 'No wall works']],
+  ['Bedrooms', ['3', '1 and a den', '1 and a game room', '2', '3', '3']],
+  ['The Titanic', ['Dining wall', 'Inside a wall', 'Its own island', 'At the front door', 'Between living and dining', 'In a horseshoe arch']],
+  ['Work and play', ['Two desks in bedroom 3', 'The Bridge', 'Player Two room', 'Desk for two in the master', 'Tech room in bedroom 2', 'Player Two den in bedroom 3']],
+  ['Prayer', ['Quiet room', 'Dressing lounge', 'Niche in the master', 'Space for two in the master', 'Nurul’s room', 'Majlis, with a qibla niche']],
+  ['Eating', ['Table for six', 'Table for six', 'Yakiniku table for four', 'Island for three', 'Table for four to six', 'Table and bench for four to six']],
+  ['The cats', ['Tree by the window', 'Shelves in The Bridge', 'Highway over the screen', 'Playground over the TV', 'A corner in the yard', 'Arches in the window seat']],
 ];

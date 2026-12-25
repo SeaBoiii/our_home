@@ -45,8 +45,19 @@ def sliced(spec):
             it['s'][1] = CUT - y
             out.append(it)
             continue
-        if y > (0.7 if k == 'ext' and abs(it['q'][0]) > 0.5 else CUT - 0.05):  # arches stand on their legs' tops
+        if it.get('legs'):  # an arch: only its legs are below the cut
+            for g in it['legs']:
+                lo, hi = g['p'][1] - g['s'][1] / 2, min(CUT, g['p'][1] + g['s'][1] / 2)
+                if hi - lo > 0.02 and min(g['s'][0], g['s'][2]) > 0.004:
+                    out.append(dict(k='box', m=it['m'], q=g['q'], p=[g['p'][0], (lo + hi) / 2, g['p'][2]], s=[g['s'][0], hi - lo, g['s'][2]]))
             continue
+        if y > CUT - 0.05:
+            continue
+        if k == 'lathe' and abs(it['q'][0]) + abs(it['q'][2]) < 0.1 and y + max(t for _, t in it['pts']) > CUT:  # turned pieces are sawn off too
+            low = [q for q in it['pts'] if y + q[1] <= CUT]
+            if len(low) < 2:
+                continue
+            it['pts'] = low + [[0, low[-1][1]]]
         out.append(it)
     # wall tops, drawn dark like a section cut
     for w in s['plan']['walls']:
@@ -114,7 +125,7 @@ def run(S, did, spec, mats, meta, only, night, scale, samples, save):
     except TypeError:
         S.log('look unavailable')
     vs.use_white_balance = True
-    vs.white_balance_temperature = 4900 if night else 5900
+    vs.white_balance_temperature = meta.get('wbNight', 4900) if night else meta.get('wb', 5900)
     root = sc.collection
 
     def load(sp, m):
@@ -189,7 +200,7 @@ def run(S, did, spec, mats, meta, only, night, scale, samples, save):
             sc.camera = co
             sc.render.resolution_x, sc.render.resolution_y = int(2200 * scale), int(1540 * scale)
             vs.exposure = 0.0
-            vs.exposure = expose(S, 0.30 if not night else 0.031)
+            vs.exposure = expose(S, (0.30 if not night else 0.031) * (meta.get('dimNight', 1) if night else meta.get('dim', 1)))
             sc.render.image_settings.file_format = 'PNG'
             sc.render.filepath = os.path.join(out, f'{did}_model{sfx}.png')
             bpy.ops.render.render(write_still=True)
@@ -204,7 +215,7 @@ def run(S, did, spec, mats, meta, only, night, scale, samples, save):
             so.rotation_euler = Vector((0.4, -0.45, -1.3)).to_track_quat('-Z', 'Y').to_euler()
             sc.render.resolution_x, sc.render.resolution_y = int(2000 * scale), int(1380 * scale)
             vs.exposure = 0.0
-            vs.exposure = expose(S, 0.34 if not night else 0.052)
+            vs.exposure = expose(S, (0.34 if not night else 0.052) * (meta.get('dimNight', 1) if night else meta.get('dim', 1)))
             sc.render.filepath = os.path.join(out, f'{did}_plan{sfx}.png')
             sc.render.image_settings.file_format = 'PNG'
             bpy.ops.render.render(write_still=True)

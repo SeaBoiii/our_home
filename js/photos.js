@@ -1,6 +1,6 @@
 // Written by tools/photos.py: average colours [day, night] and a version tag.
 export const PHOTOS = {
- "v": "14d3db",
+ "v": "69cb7e",
  "tone": {
   "d1/bath": [
    "#909289",
@@ -8,7 +8,7 @@ export const PHOTOS = {
   ],
   "d1/bed2": [
    "#9e9589",
-   "#816c5b"
+   "#806b5a"
   ],
   "d1/bed3": [
    "#979287",
@@ -24,14 +24,14 @@ export const PHOTOS = {
   ],
   "d1/master": [
    "#979288",
-   "#746c63"
+   "#746b63"
   ],
   "d1/model": [
    "#3d3d3c",
    "#41413f"
   ],
   "d1/plan": [
-   "#7c7c78",
+   "#7d7c78",
    "#726c64"
   ],
   "d1/titanic": [
@@ -47,8 +47,8 @@ export const PHOTOS = {
    "#7f685a"
   ],
   "d2/bed3": [
-   "#9d8c82",
-   "#7f6c62"
+   "#9c8c81",
+   "#7f6b62"
   ],
   "d2/library": [
    "#978778",
@@ -63,7 +63,7 @@ export const PHOTOS = {
    "#7d766d"
   ],
   "d2/model": [
-   "#3e3d3c",
+   "#3e3d3d",
    "#3e3b3a"
   ],
   "d2/plan": [
@@ -79,16 +79,16 @@ export const PHOTOS = {
    "#72757a"
   ],
   "d3/bed3": [
-   "#97928c",
+   "#97918c",
    "#706d6b"
   ],
   "d3/dining": [
-   "#868281",
-   "#716f70"
+   "#858281",
+   "#706f6f"
   ],
   "d3/living": [
-   "#95948f",
-   "#71706f"
+   "#929390",
+   "#6e706f"
   ],
   "d3/master": [
    "#8b9396",
@@ -96,15 +96,15 @@ export const PHOTOS = {
   ],
   "d3/model": [
    "#393b3d",
-   "#2d2e2e"
+   "#2c2e2e"
   ],
   "d3/plan": [
-   "#767c81",
-   "#505556"
+   "#767d81",
+   "#505557"
   ],
   "d3/titanic": [
-   "#908d8c",
-   "#6e6e70"
+   "#918d8c",
+   "#706d6e"
   ],
   "d4/bath": [
    "#8e9287",
@@ -115,7 +115,7 @@ export const PHOTOS = {
    "#816b5a"
   ],
   "d4/bed3": [
-   "#9b958a",
+   "#9a968a",
    "#79664f"
   ],
   "d4/island": [
@@ -152,15 +152,15 @@ export const PHOTOS = {
   ],
   "d5/dining": [
    "#a58e75",
-   "#7a644e"
+   "#7b6550"
   ],
   "d5/foyer": [
-   "#a38b76",
-   "#7c6048"
+   "#a38971",
+   "#7a5d44"
   ],
   "d5/kitchen": [
-   "#a08d79",
-   "#77614e"
+   "#9f8d7a",
+   "#78624f"
   ],
   "d5/living": [
    "#9e9589",
@@ -181,6 +181,50 @@ export const PHOTOS = {
   "d5/titanic": [
    "#a48b72",
    "#79614a"
+  ],
+  "d6/bath": [
+   "#846e5f",
+   "#603f2b"
+  ],
+  "d6/bed2": [
+   "#8b6e59",
+   "#683c23"
+  ],
+  "d6/bed3": [
+   "#757067",
+   "#574633"
+  ],
+  "d6/dining": [
+   "#886c54",
+   "#5c4430"
+  ],
+  "d6/foyer": [
+   "#92705d",
+   "#624431"
+  ],
+  "d6/kitchen": [
+   "#92735e",
+   "#624735"
+  ],
+  "d6/living": [
+   "#917c6b",
+   "#654934"
+  ],
+  "d6/master": [
+   "#927e6b",
+   "#6b4832"
+  ],
+  "d6/model": [
+   "#36322f",
+   "#322b27"
+  ],
+  "d6/plan": [
+   "#6d6560",
+   "#4b3c32"
+  ],
+  "d6/titanic": [
+   "#897c6a",
+   "#605546"
   ]
  }
 };

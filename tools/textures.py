@@ -289,10 +289,15 @@ LEATHER = {'leather'}
 def main():
     OUT.mkdir(exist_ok=True)
     specs = {k: json.load(open(ROOT / 'build' / f'{k}.json', encoding='utf-8')) for k in json.load(open(ROOT / 'build' / 'shots.json', encoding='utf-8'))}
+    fin = ROOT / 'build' / 'finishes.json'  # the builder's finishes, written by tools/pieces.mjs
+    if fin.exists():
+        f = json.load(open(fin, encoding='utf-8'))
+        specs['pieces'] = {'mats': {**f['fixed'], **{f'{g}/{i}': dict(d, _name=n) for g, fs in f['groups'].items() for i, n, d in fs}}}
     jobs = {}
     for did, s in specs.items():
         for name, d in s['mats'].items():
             if d.get('tex'):
+                name = d.get('_name', name)
                 soft = 'velvet' in name.lower()
                 key = hashlib.md5(json.dumps([d['tex'], d.get('c'), soft]).encode()).hexdigest()[:8]
                 d['_key'] = key
@@ -302,7 +307,7 @@ def main():
     for did, s in specs.items():
         out = {}
         for name, d in s['mats'].items():
-            e = {k: v for k, v in d.items() if k not in ('tex', '_key', 'bump', 'env', 'cc')}
+            e = {k: v for k, v in d.items() if k not in ('tex', '_key', '_name', 'bump', 'env', 'cc')}
             if d.get('cc'):
                 e['cc'] = d['cc']
             if '_key' in d:

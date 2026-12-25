@@ -1,5 +1,5 @@
 /* Our Home. Two themes: the flat by day and the flat by night. */
-:root {
+:root, [data-time="day"] {
   --bg: #f2f5f3;
   --raise: #ffffff;
   --sunk: #e6ebe8;
@@ -103,7 +103,9 @@ main:focus { outline: none; }
 }
 .menu a { display: flex; justify-content: space-between; align-items: center; min-height: 58px; font: 400 25px/1.1 var(--name); text-decoration: none; border-bottom: 1px solid var(--line); }
 .menu a:last-child { border: 0; }
-@media (max-width: 1079px) {
+.own { min-height: 44px; padding: 0 16px; font-size: 15.5px; }
+@media (max-width: 639px) { .own { display: none; } }
+@media (max-width: 1339px) {
   .nav { display: none; }
   .bar .end { margin-left: auto; }
   .menu-btn { display: grid; }
@@ -123,7 +125,7 @@ button.photo { cursor: zoom-in; }
 .model { position: relative; aspect-ratio: 1.42; margin-right: calc(var(--gut) * -0.55); }
 .model img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.6s var(--ease); }
 .model img.on { opacity: 1; }
-.pick { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: clamp(8px, 1.4vw, 24px); border-top: 1px solid var(--line); }
+.pick { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: clamp(8px, 1.4vw, 24px); border-top: 1px solid var(--line); }
 .pick button { padding: 18px 20px 20px 0; border-top: 2px solid transparent; margin-top: -1px; transition: border-color 0.3s; min-width: 0; align-self: start; }
 .pick b { display: block; font: 400 clamp(21px, 1.75vw, 27px)/1.1 var(--name); color: var(--soft); transition: color 0.3s; }
 .pick span { display: block; margin-top: 7px; font-size: 15px; line-height: 1.42; color: var(--soft); }
@@ -136,23 +138,29 @@ button.photo { cursor: zoom-in; }
 .sec-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px 40px; align-items: end; margin-bottom: clamp(24px, 3vw, 44px); }
 .sec-head p { color: var(--soft); max-width: 44ch; }
 
-/* home: the five */
-.five { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(36px, 4.4vw, 68px) clamp(16px, 2vw, 32px); }
-.five a { text-decoration: none; display: block; }
-.five a:nth-child(1), .five a:nth-child(4) { grid-column: span 7; }
-.five a:nth-child(2), .five a:nth-child(3) { grid-column: span 5; }
-.five a:nth-child(5) { grid-column: 1 / -1; }
-.five a:nth-child(1) .photo, .five a:nth-child(4) .photo { aspect-ratio: 1.5; }
-.five a:nth-child(2) .photo, .five a:nth-child(3) .photo { aspect-ratio: 1.062; }
-.five a:nth-child(5) .photo { aspect-ratio: 2.1; }
-.five .photo img { transition: transform 1.1s var(--ease); }
-@media (hover: hover) { .five a:hover .photo img { transform: scale(1.025); } }
-.five .cap { display: flex; justify-content: space-between; gap: 20px; margin-top: 16px; align-items: baseline; }
-.five h3 { font-size: clamp(27px, 2.5vw, 38px); }
-.five p { color: var(--soft); margin-top: 6px; max-width: 46ch; font-size: 16px; }
-.five .go { flex: none; align-self: center; }
+/* home: the builder */
+.make { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px clamp(28px, 4vw, 72px); align-items: center; }
+.make p { margin-top: 20px; color: var(--soft); max-width: 46ch; }
+.make .btns { margin-top: 28px; }
+.make-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border-radius: 8px; overflow: hidden; }
+.make-pics img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--sunk); }
+@media (max-width: 899px) { .make { grid-template-columns: minmax(0, 1fr); } }
 
-/* same room, five ways */
+/* home: the designs */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(36px, 4.4vw, 68px) clamp(16px, 2vw, 32px); }
+.grid a { text-decoration: none; display: block; }
+.grid a:nth-child(4n+1), .grid a:nth-child(4n) { grid-column: span 7; }
+.grid a:nth-child(4n+2), .grid a:nth-child(4n+3) { grid-column: span 5; }
+.grid a:nth-child(4n+1) .photo, .grid a:nth-child(4n) .photo { aspect-ratio: 1.5; }
+.grid a:nth-child(4n+2) .photo, .grid a:nth-child(4n+3) .photo { aspect-ratio: 1.062; }
+.grid .photo img { transition: transform 1.1s var(--ease); }
+@media (hover: hover) { .grid a:hover .photo img { transform: scale(1.025); } }
+.grid .cap { display: flex; justify-content: space-between; gap: 20px; margin-top: 16px; align-items: baseline; }
+.grid h3 { font-size: clamp(27px, 2.5vw, 38px); }
+.grid p { color: var(--soft); margin-top: 6px; max-width: 46ch; font-size: 16px; }
+.grid .go { flex: none; align-self: center; }
+
+/* same room, six ways */
 .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gut) * -1); padding: 4px var(--gut); scroll-padding-inline: var(--gut); }
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex: none; min-height: 46px; padding: 0 17px; border-radius: 999px; font-weight: 500; font-size: 15.5px; color: var(--soft); box-shadow: inset 0 0 0 1.5px var(--line); white-space: nowrap; transition: color 0.2s, background 0.2s, box-shadow 0.2s; }
@@ -289,10 +297,10 @@ main:has(.next) + .foot { margin-top: 0; }
   .pick-line { padding-top: 14px; min-height: 4.1em; }
   .hero .btns.low { margin-top: 10px; }
   .hero .btns .btn { flex: 1; padding-inline: 14px; }
-  .five { grid-template-columns: minmax(0, 1fr); }
-  .five a:nth-child(n) { grid-column: auto; }
-  .five a:nth-child(n) .photo, .same .stage, .shot .photo { border-radius: 0; margin-inline: calc(var(--gut) * -1); width: calc(100% + var(--gut) * 2); }
-  .five a:nth-child(n) .photo, .shot .photo { aspect-ratio: 1.32; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid a:nth-child(n) { grid-column: auto; }
+  .grid a:nth-child(n) .photo, .same .stage, .shot .photo { border-radius: 0; margin-inline: calc(var(--gut) * -1); width: calc(100% + var(--gut) * 2); }
+  .grid a:nth-child(n) .photo, .shot .photo { aspect-ratio: 1.32; }
   .same .stage { aspect-ratio: 1.2; }
   .cmp { display: none; }
   .cmp-two { display: block; }

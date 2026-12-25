@@ -8,7 +8,8 @@ from PIL import Image, ImageFilter
 from textures import fbm, srgb
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'textures'
-W, HT = 4096, 1365  # half the circle, repeated twice; -34 m to +46 m at 60 m
+WIDE, HT, OVER = 4096, 1365, 320  # half the circle, repeated twice; -34 m to +46 m at 60 m
+W = WIDE + OVER  # painted a little longer, so that its end can fade into its beginning
 HZ = int(HT * 46 / 80 - 0.0 * HT) + 10
 
 
@@ -68,12 +69,12 @@ def paint(night):
     tree = lum[..., None] * (np.array([0.27, 0.36, 0.13]) if not night else np.array([0.012, 0.018, 0.014]))
     im = np.where(m, tree, im)
     out = Image.fromarray((srgb(np.clip(im, 0, 1)) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.6))
-    # the strip repeats: blend its two ends together
+    # the strip repeats: what was painted past the end fades into the beginning
     a = np.asarray(out, dtype=np.float32)
-    k = 220
-    w = np.linspace(0, 1, k)[None, :, None]
-    a[:, :k] = a[:, :k] * w + a[:, -1:][:, :, :] * (1 - w)
-    return Image.fromarray(a.astype('uint8'))
+    w = np.linspace(0, 1, OVER)[None, :, None]
+    strip = a[:, :WIDE].copy()
+    strip[:, :OVER] = a[:, :OVER] * w + a[:, WIDE:] * (1 - w)
+    return Image.fromarray(strip.astype('uint8'))
 
 
 if __name__ == '__main__':

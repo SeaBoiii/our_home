@@ -333,7 +333,7 @@ function globe(S, x, z, drop) {
 
 function decoChair(S) { K.chair(S, { m: 'walnut', seat: 'navyVelvet', style: 'deco' }); }
 
-function sunburstMirror(S) {
+export function sunburstMirror(S) {
   for (let i = 0; i < 24; i++) {
     const a = (i / 24) * Math.PI * 2, l = i % 2 ? 0.2 : 0.3;
     S.box([Math.cos(a) * (0.3 + l / 2), Math.sin(a) * (0.3 + l / 2), 0.02], [l, 0.012, 0.012], 'brass', { rot: [0, 0, a] });
@@ -342,7 +342,7 @@ function sunburstMirror(S) {
   S.cyl([0, 0, 0.036], 0.27, 0.004, 'mirror', { rot: [Math.PI / 2, 0, 0], seg: 36 });
 }
 
-function shipWheel(S, x, y, z) {
+export function shipWheel(S, x, y, z) {
   S.at(x, y, z, 0, () => {
     S.tor([0, 0, 0.03], 0.32, 0.025, 'walnut');
     S.cyl([0, 0, 0.03], 0.07, 0.08, 'brass', { rot: [Math.PI / 2, 0, 0], seg: 16 });
@@ -354,7 +354,7 @@ function shipWheel(S, x, y, z) {
   });
 }
 
-function chandelier(S) {
+export function chandelier(S) {
   S.cyl([0, 2.6, 0], 0.12, 0.08, 'brass', { seg: 24 });
   S.cyl([0, 2.3, 0], 0.01, 0.55, 'brass');
   for (let i = 0; i < 6; i++) {

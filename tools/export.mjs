@@ -11,7 +11,7 @@ DESIGNS.forEach((d, i) => {
   const spec = d.build();
   const id = spec.meta.design;
   writeFileSync(new URL(`${id}.json`, out), JSON.stringify(spec));
-  meta[id] = { name: d.name, sun: d.sun, sunColor: d.sunColor };
+  meta[id] = { name: d.name, sun: d.sun, sunColor: d.sunColor, wb: d.wb, wbNight: d.wbNight, dim: d.dim, dimNight: d.dimNight };
   console.log(i + 1, d.name, spec.items.length, 'items');
 });
 writeFileSync(new URL('shots.json', out), JSON.stringify(Object.fromEntries(DESIGNS.map((d) => [d.key, d.rooms])), null, 1));

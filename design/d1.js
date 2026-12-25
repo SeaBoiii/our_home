@@ -91,7 +91,7 @@ export function build() {
 
   // ---------------- dining ----------------
   A(S, 1162, 882, FACE.E, () => {
-    K.diningTable(S, { w: 1.6, d: 0.88, top: 'oak', leg: 'oak', pedestal: true });
+    K.diningTable(S, { w: 1.5, d: 0.88, top: 'oak', leg: 'oak', pedestal: true });
     K.pendant(S, { shape: 'linear', len: 1.2, drop: 0.85, m: 'brass', i: 6 });
     K.bowl(S, 0, 0.76, 0, { fruit: true, r: 0.16 });
   });
@@ -178,7 +178,7 @@ export function build() {
   A(S, 602, 413, FACE.S, () => K.dresser(S, { w: 0.72, m: 'oak', front: 'oak', mirror: true, stool: 'velvet' }));
   A(S, 485, 416, FACE.S, () => K.curtains(S, 1.9, { m: 'sheerLinen', h: 2.5 }));
   A(S, 640, 520, FACE.W, () => K.aircon(S, { y: 2.2 }));
-  A(S, 600, 600, FACE.W, () => S.box([0, 0.22, 0], [0.4, 0.44, 1.2], 'fabric', { bev: 0.04 }));
+  // nothing at the foot of the bed: that is the only way past it
   S.at(mx(505), 0, mz(560), 0, () => K.ceilingFan(S, { m: 'white', blade: 'oak', light: true }));
   K.cat(S, mx(470), 0.62, mz(590), 'cat3', 2.2);
 
@@ -199,7 +199,7 @@ export function build() {
     S.at(0, 1.55, 0, 0, () => K.frame(S, 1.0, 0.62, art(S, { k: 'mountains', caption: 'Kazakhstan, missing you', seed: 8 }), { frame: 'oak' }));
   });
   A(S, 730, 688, FACE.N, () => K.shelving(S, { w: 1.5, h: 2.1, d: 0.32, m: 'oak', rows: 5, seed: 12, objects: ['ceramic', 'brass', 'green'] }));
-  A(S, 700, 455, -0.6, () => K.armchair(S, { m: 'velvet', leg: 'oak' }));
+  A(S, 715, 455, -0.6, () => K.armchair(S, { m: 'velvet', leg: 'oak' }));
   A(S, 668, 435, 0, () => K.floorLamp(S, { m: 'brass', i: 2.5 }));
   A(S, 744, 416, FACE.S, () => K.blind(S, 1.4, 2.25, 'sheerLinen', { drop: 0.5 }));
   K.downlights(S, [[mx(780), mz(550)]]);
