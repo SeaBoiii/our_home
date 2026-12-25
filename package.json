@@ -1,1 +1,6 @@
-{ "type": "module", "private": true }
+{
+  "name": "our-home",
+  "private": true,
+  "type": "module",
+  "devDependencies": { "meshoptimizer": "0.22.0", "playwright-core": "1.55.0" }
+}

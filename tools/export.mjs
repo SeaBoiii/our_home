@@ -2,7 +2,7 @@
 // plus build/designs_meta.json (sun direction and colour per design).
 //   node tools/export.mjs
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { DESIGNS } from '../src/designs.js';
+import { DESIGNS } from '../design/designs.js';
 
 const out = new URL('../build/', import.meta.url);
 mkdirSync(out, { recursive: true });
@@ -14,4 +14,5 @@ DESIGNS.forEach((d, i) => {
   meta[id] = { name: d.name, sun: d.sun, sunColor: d.sunColor };
   console.log(i + 1, d.name, spec.items.length, 'items');
 });
+writeFileSync(new URL('shots.json', out), JSON.stringify(Object.fromEntries(DESIGNS.map((d) => [d.key, d.rooms])), null, 1));
 writeFileSync(new URL('designs_meta.json', out), JSON.stringify(meta, null, 2));

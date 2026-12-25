@@ -1,9 +1,9 @@
-# generated: scene specs, exported textures, artifact page
+# generated on the way: scene specs, downloads, full-size renders, light bakes
 build/
-# full-size Blender PNGs and local check shots; the page uses renders/*.jpg
-renders/png/
-renders/web/
-blender/*.blend1
-.claude/
-__pycache__/
 node_modules/
+# pictures from the first version of the site
+renders/
+__pycache__/
+# the scenes themselves, 140 MB in all: rebuild with --stills --save
+blender/
+.claude/

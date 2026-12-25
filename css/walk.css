@@ -1,0 +1,98 @@
+/* The walkthrough: the flat fills the screen, the controls stay small. */
+.walk { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow: hidden; user-select: none; -webkit-user-select: none; overscroll-behavior: none; transition: background 0.8s; }
+.walk canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; cursor: grab; transition: opacity 0.19s; }
+.walk canvas:active { cursor: grabbing; }
+.walk.blink canvas { opacity: 0; }
+.walk .poster { position: absolute; inset: 0; background: var(--sunk); transition: opacity 0.8s var(--ease), visibility 0.8s; pointer-events: none; }
+.walk .poster img { width: 100%; height: 100%; object-fit: cover; }
+.walk .poster.gone { opacity: 0; visibility: hidden; }
+.walk .wait { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 22px; align-items: center; justify-content: center; text-align: center; padding: 32px; }
+.walk .wait p { max-width: 38ch; }
+
+.w-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px 0 12px; border-radius: 10px;
+  background: var(--raise); color: var(--ink); font-weight: 600; font-size: 16px; text-decoration: none; white-space: nowrap;
+  box-shadow: 0 1px 2px rgb(6 20 26 / 0.18), 0 6px 20px -8px rgb(6 20 26 / 0.4); transition: background 0.3s, color 0.3s;
+}
+.w-sq { width: 48px; padding: 0; }
+.w-btn[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); }
+@media (hover: hover) { .w-btn:hover { background: var(--sunk); } .w-btn[aria-pressed="true"]:hover { background: var(--btn); } }
+.w-top {
+  position: absolute; inset: 0 0 auto; display: flex; gap: 8px; pointer-events: none;
+  padding: calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));
+}
+.w-top > *, .w-tools > * { pointer-events: auto; }
+.w-tools { display: flex; gap: 8px; margin-left: auto; pointer-events: none; }
+.w-pick { position: relative; padding: 0; min-width: 0; }
+.w-pick select { appearance: none; border: 0; background: transparent; min-height: 48px; padding: 0 42px 0 17px; font: 400 21px/1 var(--name); border-radius: 10px; cursor: pointer; max-width: 100%; text-overflow: ellipsis; field-sizing: content; }
+.w-pick select option { background: var(--raise); color: var(--ink); font: 400 16px var(--text); }
+.w-pick .ic { position: absolute; right: 12px; pointer-events: none; }
+
+.w-load { position: absolute; inset: 0 0 auto; height: 3px; opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+.w-load.on { opacity: 1; }
+.w-load i { display: block; height: 100%; background: var(--mark); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform 0.35s linear; }
+
+.w-hint {
+  position: absolute; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
+  background: var(--raise); color: var(--ink); padding: 13px 18px; border-radius: 10px; font-size: 16px; line-height: 1.35; width: max-content; max-width: min(600px, calc(100vw - 40px)); text-align: center; text-wrap: balance;
+  box-shadow: 0 6px 24px -8px rgb(6 20 26 / 0.45); transition: opacity 0.4s, transform 0.4s var(--ease);
+}
+.w-hint.on { opacity: 1; transform: translate(-50%, 0); }
+.w-act { position: absolute; left: 50%; top: 58%; transform: translateX(-50%); padding: 0 22px; }
+
+.w-rooms {
+  position: absolute; inset: auto 0 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; justify-content: safe center;
+  padding: 16px calc(16px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); pointer-events: none;
+}
+.w-rooms::-webkit-scrollbar { display: none; }
+.w-chip {
+  pointer-events: auto; flex: none; min-height: 48px; padding: 0 16px; border-radius: 10px; background: var(--raise); color: var(--ink); font-size: 15.5px; font-weight: 500; white-space: nowrap;
+  box-shadow: 0 1px 2px rgb(6 20 26 / 0.18), 0 6px 20px -8px rgb(6 20 26 / 0.4); transition: background 0.3s, color 0.3s;
+}
+.w-chip[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); }
+@media (hover: hover) { .w-chip:not([aria-pressed="true"]):hover { background: var(--sunk); } }
+
+.w-stick {
+  position: absolute; left: calc(22px + env(safe-area-inset-left)); bottom: calc(92px + env(safe-area-inset-bottom)); width: 116px; height: 116px; border-radius: 50%; touch-action: none;
+  display: grid; place-items: center; background: rgb(255 255 255 / 0.16); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55), 0 0 0 1px rgb(6 20 26 / 0.12); opacity: 0.72; transition: opacity 0.3s;
+}
+.w-stick.on { opacity: 1; }
+.w-stick i { width: 50px; height: 50px; border-radius: 50%; background: rgb(255 255 255 / 0.92); box-shadow: 0 2px 10px rgb(6 20 26 / 0.35); }
+
+.w-tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.w-tags button {
+  position: absolute; left: 0; top: 0; pointer-events: auto; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 13px; border-radius: 999px; white-space: nowrap;
+  background: var(--raise); color: var(--ink); font-size: 15px; font-weight: 600; box-shadow: 0 1px 2px rgb(6 20 26 / 0.2), 0 6px 16px -6px rgb(6 20 26 / 0.4);
+}
+.w-tags button .ic { width: 19px; height: 19px; color: var(--mark); }
+@media (hover: hover) { .w-tags button:hover { background: var(--btn); color: var(--btn-ink); } }
+.walk.over .w-rooms { display: none; }
+.walk.over .w-hint { bottom: calc(24px + env(safe-area-inset-bottom)); }
+
+/* on a phone the hint sits above the joystick, not over it */
+@media (max-width: 760px) and (min-height: 481px) {
+  .w-hint { max-width: min(290px, calc(100vw - 32px)); }
+  .walk.touch:not(.over) .w-hint { bottom: calc(226px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 560px) {
+  .w-back span { display: none; }
+  .w-back { width: 48px; padding: 0; }
+  .w-top { gap: 6px; padding-inline: 12px; }
+  .w-tools { gap: 6px; }
+  [data-do="full"] { display: none; }
+  .w-pick select { font-size: 19px; padding: 0 34px 0 13px; }
+  .w-pick .ic { right: 8px; }
+}
+@media (max-width: 560px) {
+  .w-tags button { min-height: 34px; padding: 0 11px; font-size: 14px; gap: 4px; }
+  .w-tags button::after { content: ""; position: absolute; inset: -6px -2px; }
+}
+@media (max-height: 480px) {
+  .w-rooms { padding-top: 6px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .w-stick { width: 100px; height: 100px; bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .w-hint { bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .w-tags button { min-height: 32px; padding: 0 10px; font-size: 14px; gap: 4px; }
+  .w-tags button::after { content: ""; position: absolute; inset: -5px -2px; }
+  .walk.over .w-hint { left: calc(16px + env(safe-area-inset-left)); bottom: calc(14px + env(safe-area-inset-bottom)); max-width: 190px; transform: translate(0, 8px); }
+  .walk.over .w-hint.on { transform: none; }
+}
